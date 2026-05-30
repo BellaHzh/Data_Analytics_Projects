@@ -27,3 +27,80 @@ create view hourly_trend as
     from Pizza_Proj.Pizza_sales
     group by hr
     order by hr
+# 2.2 weekly order trend
+create view weekly_trend as
+    select week(Pizza_sales.order_date, 1) as week,
+           year(order_date) as year,
+           count(distinct Pizza_sales.order_id) as weekly_sales
+    from Pizza_sales
+    group by week,year
+    order by week
+# 2.3 % sales by pizza category
+create view pizza_category as
+    select Pizza_sales.pizza_category as category,
+           sum(Pizza_sales.total_price) as revenue,
+           round(sum(Pizza_sales.total_price)*100/(select sum(Pizza_sales.total_price) from Pizza_sales),2) as PCT
+    from Pizza_sales
+    group by category
+# 3.1. % sales by pizza size
+create view pizza_size as
+    select Pizza_sales.pizza_size as size,
+           sum(Pizza_sales.total_price) as total_sales,
+           round(sum(Pizza_sales.total_price)*100/(select sum(Pizza_sales.total_price) from Pizza_sales),2) as PCT
+    from Pizza_sales
+    group by size
+    order by size
+# 3.2. pizza sold by category
+create view sales_by_cat as
+    select Pizza_sales.pizza_category as category,
+           sum(Pizza_sales.quantity) as pizzas_sold
+    from Pizza_sales
+    group by category
+# 3.3.1. top 5 best sellers by revenue
+create view best_sellers_by_rev as
+    select Pizza_sales.pizza_name as pizza_type,
+           sum(Pizza_sales.total_price) as revenue
+    from Pizza_sales
+    group by pizza_type
+    order by revenue desc
+    limit 5
+# 3.3.2. top 5 best sellers by quantity
+create view best_sellers_by_quantity as
+    select Pizza_sales.pizza_name as pizza_type,
+           sum(quantity) as quantity
+    from Pizza_sales
+    group by pizza_type
+    order by quantity desc
+    limit 5
+# 3.3.3. top 5 sellers by orders
+create view best_sellers_by_orders as
+    select Pizza_sales.pizza_name as pizza_type,
+           count(distinct order_id) as orders
+    from Pizza_sales
+    group by pizza_type
+    order by orders desc
+    limit 5
+# 3.4.1 bottom 5 sellers by revenue
+create view worst_sellers_by_rev as
+     select Pizza_sales.pizza_name as pizza_type,
+            sum(Pizza_sales.total_price) as revenue
+     from Pizza_sales
+     group by pizza_type
+     order by revenue
+     limit 5
+# 3.4.2. worst 5 sellers by quantity
+create view worst_sellers_by_quantity as
+    select Pizza_sales.pizza_name as pizza_type,
+           sum(quantity) as quantity
+    from Pizza_sales
+    group by pizza_type
+    order by quantity
+    limit 5
+# 3.4.3. worst 5 sellers by orders
+create view worst_sellers_by_orders as
+    select Pizza_sales.pizza_name as pizza_type,
+           count(distinct order_id) as orders
+    from Pizza_sales
+    group by pizza_type
+    order by orders
+    limit 5
