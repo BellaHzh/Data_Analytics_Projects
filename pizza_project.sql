@@ -36,17 +36,17 @@ create view weekly_trend as
     group by week,year
     order by week
 # 2.3 % sales by pizza category
-create view pizza_category as
+create or replace view pizza_category as
     select Pizza_sales.pizza_category as category,
            sum(Pizza_sales.total_price) as revenue,
-           round(sum(Pizza_sales.total_price)*100/(select sum(Pizza_sales.total_price) from Pizza_sales),2) as PCT
+           round(sum(Pizza_sales.total_price)/(select sum(Pizza_sales.total_price) from Pizza_sales),4) as PCT
     from Pizza_sales
     group by category
 # 3.1. % sales by pizza size
-create view pizza_size as
+create or replace view pizza_size as
     select Pizza_sales.pizza_size as size,
            sum(Pizza_sales.total_price) as total_sales,
-           round(sum(Pizza_sales.total_price)*100/(select sum(Pizza_sales.total_price) from Pizza_sales),2) as PCT
+           round(sum(Pizza_sales.total_price)/(select sum(Pizza_sales.total_price) from Pizza_sales),4) as PCT
     from Pizza_sales
     group by size
     order by size
