@@ -1,3 +1,4 @@
+# this line is used for testing the push and pulls only
 select * from Pizza_Proj.Pizza_sales
 limit 10;
 # change string to date for date column
